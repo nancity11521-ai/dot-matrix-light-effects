@@ -22,7 +22,7 @@ export function LedCanvas({id,size=140,brightness=80,enabled=true,blink=true,sec
    const musicFrame=musicFrames?musicFrames[Math.floor((Date.now()-started)/1000*24*speed)%musicFrames.length]:null;
    const musicAlpha=new Map<number,number>(musicFrame?.map(([id,alpha])=>[id,alpha])||[]);
    if(musicFrame)lit=musicFrame.map(([id])=>id);
-   const on=new Set(enabled?lit:[]);const center=size/2,pitch=size*.78/23,cell=pitch*.66;
+   const on=new Set(enabled?lit:[]);const center=size/2,pitch=size*.80/21,cell=pitch*.72;
    ctx.clearRect(0,0,size,size);ctx.fillStyle='#06080a';ctx.beginPath();ctx.arc(center,center,center-1,0,Math.PI*2);ctx.fill();
    ctx.strokeStyle='#171c20';ctx.lineWidth=.6;ctx.stroke();
    for(const pt of points){const x=center+(pt.x-11)*pitch,y=center+(pt.y-11)*pitch;ctx.shadowBlur=0;ctx.fillStyle='#171c20';ctx.fillRect(x-cell/2,y-cell/2,cell,cell);if(on.has(pt.id)){ctx.globalAlpha=(.2+brightness*.008)*(musicFrame?(musicAlpha.get(pt.id)||0):1);ctx.fillStyle='#fff';ctx.shadowColor='#fff';ctx.shadowBlur=cell*.8;ctx.fillRect(x-cell/2,y-cell/2,cell,cell);ctx.globalAlpha=1;}}
